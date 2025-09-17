@@ -1,0 +1,49 @@
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Settings List</title>
+    <style>
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin: 20px auto;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #0b79d0;
+            color: white;
+        }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        h2 { text-align: center; }
+    </style>
+</head>
+<body>
+<h2>Settings List</h2>
+<p>
+    <a th:href="@{/setting/create}">
+        Add new setting
+    </a>
+</p>
+<table>
+    <thead>
+    <tr>
+        <th>Languages</th>
+        <th>Page Size</th>
+        <th>Spam Filter</th>
+        <th>Signature/Image</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="setting : ${settings}">
+        <td th:text="${setting.languages}">Language</td>
+        <td th:text="${setting.pageSize}">Page Size</td>
+        <td th:text="${setting.spamFilter ? 'Enabled' : 'Disabled'}">Spam Filter</td>
+        <td><img width="100" height="200" th:src="@{'/image/' + ${setting.image}}" src="" alt=""></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

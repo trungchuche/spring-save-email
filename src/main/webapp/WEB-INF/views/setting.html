@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+        select, input[type="checkbox"], textarea {
+            margin-top: 5px;
+            font-size: 14px;
+        }
+        textarea {
+            width: 300px;
+            height: 100px;
+            display: block;
+        }
+        .buttons {
+            margin-top: 20px;
+        }
+        .btn {
+            padding: 6px 18px;
+            font-size: 14px;
+            border: 1px solid #999;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background-color: #0b79d0;
+            color: white;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #0961a8;
+        }
+        .btn-secondary {
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+<h2>Create</h2>
+<p>
+    <a th:href="@{/setting}">
+        Back to list
+    </a>
+</p>
+<div id="form">
+    <form th:action="@{/setting/save}" th:object="${settingForm}" method="post" novalidate="novalidate" enctype="multipart/form-data">
+        <input type="hidden" th:field="*{id}">
+        <table>
+            <tr>
+                <td><label for="languages">Languages</label></td>
+                <td>
+                    <select th:field="*{languages}" id="languages">
+                        <option value="English">English</option>
+                        <option value="Vietnamese">Vietnamese</option>
+                        <option value="Japanese">Japanese</option>
+                        <option value="Chinese">Chinese</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td><label for="pageSize">Page Size</label></td>
+                <td>
+                    <select th:field="*{pageSize}" id="pageSize">
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                        <option value="15">15</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td><label for="spamFilter">Spam Filter</label></td>
+                <td>
+                    <input type="checkbox" th:field="*{spamFilter}" id="spamFilter"/>
+                </td>
+            </tr>
+            <tr>
+                <td><label for="file">File</label></td>
+                <td>
+                    <input type="file" th:field="*{file}" id="file">
+                </td>
+            </tr>
+        </table>
+        <div class="buttons">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+    </form>
+</div>
+
+
+</body>
+</html>
